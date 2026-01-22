@@ -1,0 +1,57 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Manage your items</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Filter items..."
+        [ngModel]="filterText"
+        (ngModelChange)="onFilterChange($event)"
+      />
+    </div>
+
+    <div class="add-item">
+      <input
+        type="text"
+        placeholder="New item name..."
+        [(ngModel)]="newItemName"
+        (keyup.enter)="onAddItem()"
+      />
+      <button (click)="onAddItem()">Add Item</button>
+    </div>
+  </div>
+
+  <!-- TODO: Replace mockItems with store.filteredItems() -->
+  <div class="items-grid">
+    @for (item of mockItems; track item.id) {
+      <div class="item-card" (click)="onSelectItem(item.id)">
+        <div class="item-header">
+          <h3>{{ item.name }}</h3>
+          <span class="status" [class]="getStatusClass(item.status)">
+            {{ item.status }}
+          </span>
+        </div>
+        <p class="item-description">{{ item.description }}</p>
+        <div class="item-actions">
+          <button class="view-btn">View Details</button>
+          <button class="remove-btn" (click)="onRemoveItem($event, item.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>No items found. Add your first item above!</p>
+      </div>
+    }
+  </div>
+
+  <!-- TODO: Show loading state -->
+  <!-- @if (isLoading()) {
+    <div class="loading">Loading items...</div>
+  } -->
+</div>

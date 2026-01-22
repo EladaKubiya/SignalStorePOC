@@ -1,0 +1,52 @@
+<!-- TODO: Use store.sidebarCollapsed() for class binding -->
+<aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+  <div class="sidebar-header">
+    <h2 class="logo">
+      @if (!sidebarCollapsed) {
+        Signal Store
+      } @else {
+        SS
+      }
+    </h2>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      @if (sidebarCollapsed) {
+        &rarr;
+      } @else {
+        &larr;
+      }
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">📊</span>
+      @if (!sidebarCollapsed) {
+        <span class="nav-text">Dashboard</span>
+      }
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <!-- TODO: Use store.currentUser() -->
+    <div class="user-info">
+      <div class="user-avatar">
+        {{ mockUser.username.charAt(0).toUpperCase() }}
+      </div>
+      @if (!sidebarCollapsed) {
+        <div class="user-details">
+          <span class="user-name">{{ mockUser.username }}</span>
+          <span class="user-email">{{ mockUser.email }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="footer-actions">
+      <button class="action-btn" (click)="toggleTheme()" title="Toggle Theme">
+        🌓
+      </button>
+      <button class="action-btn logout-btn" (click)="logout()" title="Logout">
+        🚪
+      </button>
+    </div>
+  </div>
+</aside>

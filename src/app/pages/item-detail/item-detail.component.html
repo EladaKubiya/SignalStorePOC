@@ -1,0 +1,80 @@
+<div class="item-detail">
+  <button class="back-btn" (click)="goBack()">
+    &larr; Back to Dashboard
+  </button>
+
+  <!-- TODO: Replace mockItem with store.selectedItem() -->
+  @if (mockItem) {
+    <div class="detail-card">
+      @if (!editMode) {
+        <!-- View Mode -->
+        <div class="detail-header">
+          <h1>{{ mockItem.name }}</h1>
+          <span class="status" [class]="getStatusClass(mockItem.status)">
+            {{ mockItem.status }}
+          </span>
+        </div>
+
+        <div class="detail-body">
+          <h3>Description</h3>
+          <p>{{ mockItem.description }}</p>
+
+          <h3>Item ID</h3>
+          <p class="item-id">{{ mockItem.id }}</p>
+        </div>
+
+        <div class="detail-actions">
+          <button class="edit-btn" (click)="toggleEditMode()">
+            Edit Item
+          </button>
+        </div>
+      } @else {
+        <!-- Edit Mode -->
+        <div class="edit-form">
+          <h2>Edit Item</h2>
+
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input
+              type="text"
+              id="name"
+              [(ngModel)]="editName"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              [(ngModel)]="editDescription"
+              rows="4"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" [(ngModel)]="editStatus">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="edit-actions">
+            <button class="save-btn" (click)="saveChanges()">
+              Save Changes
+            </button>
+            <button class="cancel-btn" (click)="toggleEditMode()">
+              Cancel
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>Item not found</h2>
+      <p>The item you're looking for doesn't exist.</p>
+    </div>
+  }
+</div>

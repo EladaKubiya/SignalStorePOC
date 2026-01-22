@@ -1,0 +1,9 @@
+<!-- TODO: Add theme class binding: [class.dark-theme]="theme() === 'dark'" -->
+<div class="app-layout">
+  <app-sidebar />
+
+  <!-- TODO: Use store.sidebarCollapsed() for class binding -->
+  <main class="main-content" [class.sidebar-collapsed]="sidebarCollapsed">
+    <router-outlet />
+  </main>
+</div>
